@@ -24,6 +24,30 @@
           "value": "固定稀疏序列的增长条件和级数的权重，明确何种稀疏性足以推出加权二进制子级数的和为无理数。"
         }
       },
+      "review": {
+        "boundary_cases": "The Lean ratio at index zero is immaterial to the limit. The term at index zero represents the first term of the source series. Strict increase gives only finitely many nonpositive values, whose contributions are integers.",
+        "correspondence": {
+          "conclusion": "Every real sum of the specified absolutely convergent series is irrational.",
+          "correspondence": "Lean index zero corresponds to source index one. Reindexing preserves all the terms. At positive Lean indices the ratio of the one-based index to the zero-based index tends to one, so the two growth conditions are equivalent. The unique sum exists for every sequence in scope.",
+          "definitions": "Each term is the integer at that index divided by two raised to that same integer. The sum and the ratio use real arithmetic.",
+          "hypotheses": "The infinite integer sequence is strictly increasing and its term divided by its index eventually exceeds every real bound.",
+          "reviewer": "site-review-zEthjwkIKxPuoPj3l1IQdydQpOGnyGE0OMLix-fCYqI",
+          "scope": "The target covers the weighted irrationality question. The monograph's printed page 61 separately discusses transcendence of the binary series with unit numerators. The formalization retains the original ratio limit even though Wang's result applies to support of zero lower density.",
+          "source_statement": "Paul Erdős, Problems, Mathematica Balkanica 4 (1974), printed page 204, item 4.33.8*, question 8.2, asks for irrationality of the weighted binary series under a ratio tending to positive infinity. Erdős and Graham restate it on printed page 62 of their 1980 monograph."
+        },
+        "dependencies": "The frozen target imports Mathlib for strict monotonicity, filter limits, integer powers on the reals, sums, and irrationality. Wang's written result is cited for the mathematical answer, and the independently pinned public Lean declaration has the same statement.",
+        "domains": "The sequence is indexed by the natural numbers and takes integer values. The ratio, powers of two, terms, and sum are evaluated over the reals. The exponent is an integer.",
+        "evidence": {
+          "audit_sha256": "69e082f2831a416df5a0ab9e84cc633c9bf56de802b79b06d53cab08d5306b8f",
+          "owner_pull_request": 1,
+          "proposal_sha256": "06d1e5a35c072fbfde0f0ad81ab8f835db47f435b635d4bc767f3dfb800004c5"
+        },
+        "nonvacuity": "The square sequence satisfies strict increase and the ratio condition. In general the positive terms form a subseries of the convergent series summing the positive integers divided by the corresponding powers of two. Any remaining terms form a finite sum.",
+        "preparer": "site-publication-32d0e0360dc8c158e2edf3a50bb95f999cc61f6e",
+        "reviewer": "site-review-zEthjwkIKxPuoPj3l1IQdydQpOGnyGE0OMLix-fCYqI",
+        "source_sha256": "f3935822e81c14e433f081400c8516e81b2599c7491ea3276b0ce2a8be5532e7",
+        "target_digest": "4aeca93775addcbec7a2b14b90b5fefbe862d2a8c3fbd68b10839df83f449e57"
+      },
       "source": {
         "authors": [
           "Paul Erdős"
@@ -34,7 +58,7 @@
         "revision": "32d0e0360dc8c158e2edf3a50bb95f999cc61f6e",
         "sha256": "f3935822e81c14e433f081400c8516e81b2599c7491ea3276b0ce2a8be5532e7"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "4aeca93775addcbec7a2b14b90b5fefbe862d2a8c3fbd68b10839df83f449e57"
     }
   }

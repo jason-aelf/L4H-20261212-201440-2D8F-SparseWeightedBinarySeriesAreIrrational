@@ -1,0 +1,61 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The sequence can start at a negative integer or zero. Strict increase gives a positive tail because its value at index n is at least its first value plus n.",
+      "clause": "increasing-integer-sequence",
+      "conclusion": "The irrationality conclusion applies to the sum for each sequence that also meets the growth condition.",
+      "definitions": "StrictMono requires a smaller value at each smaller index and therefore enumerates distinct integer exponents in increasing order.",
+      "dependencies": "The target uses Mathlib's StrictMono on the usual natural and integer orders.",
+      "hypotheses": "Strict increase is an explicit hypothesis of both frozen language versions and specifies the ordered subsequence of selected indices in the source.",
+      "nonvacuity": "The squares of the natural numbers are strictly increasing as integers and their ratio to the index tends to infinity.",
+      "quantifiers": "Lean quantifies over every total sequence from the natural numbers to the integers and every candidate real sum.",
+      "scope_and_credit": "Erdős uses selection from the indexed family in question 8.2. His 1981 paper explicitly uses strictly increasing integers in stating its special case.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Index zero has no effect on convergence at infinity. For positive Lean indices the zero-based ratio equals the corresponding one-based ratio multiplied by the positive factor given by the successor index divided by the index. That factor tends to one.",
+      "clause": "ratio-limit",
+      "conclusion": "The limit is the sparsity condition under which the weighted sum is required to be irrational.",
+      "definitions": "The first atTop ranges over the natural index and the second atTop is the filter of real values eventually above every bound.",
+      "dependencies": "The count in the positive support through its j-th value is exactly j. The reciprocal ratio tending to zero gives zero lower density as required by Wang's corollary.",
+      "hypotheses": "The ratio uses the sequence value as numerator and its index as denominator. The frozen hypothesis is a limit to positive infinity.",
+      "nonvacuity": "The increasing blocks consisting of a positive square and its successor satisfy the growth limit. The within-block gaps equal one.",
+      "quantifiers": "For each real bound there is a natural threshold after which all real ratios exceed that bound.",
+      "scope_and_credit": "Question 8.2 asks for a full ratio limit. The frozen target requires this limit even though Wang's corollary also applies when the ratio has infinite limit superior. Erdős's 1981 proof assumes the adjacent gaps tend to infinity.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Two to an integer power is positive even at negative exponents. A zero sequence value contributes zero, and all nonpositive terms together contribute an integer.",
+      "clause": "weighted-series",
+      "conclusion": "Absolute convergence identifies the limit of ordinary ordered partial sums with the unique real value specified by HasSum.",
+      "definitions": "The real numerator and the integer exponent both come from the same sequence value. The summand is that value divided by the corresponding power of the real number two.",
+      "dependencies": "The target uses Mathlib's integer power on a real base and HasSum over finite subsets of the index type. Absolute convergence justifies passage from the ordered series of the manuscript.",
+      "hypotheses": "Strict increase makes the positive tail a subseries of the sum of each positive integer divided by the corresponding power of two. The majorizing series converges by the ratio test, and finitely many nonpositive terms preserve absolute convergence.",
+      "nonvacuity": "The comparison and the finite prefix give a real witness to HasSum for every admissible sequence.",
+      "quantifiers": "HasSum relates the family of all weighted terms indexed by natural numbers to the quantified real sum.",
+      "scope_and_credit": "The weight comes from Erdős's definition in item 4.33.8*. The unit-numerator series is discussed separately in Erdős and Graham. The identity polynomial and base two in Wang reproduce the frozen summand.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Adding the finite rational prefix to an irrational positive tail preserves irrationality. Shifting the index by one preserves the actual sum.",
+      "clause": "irrationality",
+      "conclusion": "The positive target is the universal irrationality assertion asked in question 8.2. Its negation would exhibit an admissible sequence with rational sum.",
+      "definitions": "Mathlib's Irrational s asserts that s is outside the image of the rational numbers in the reals.",
+      "dependencies": "Wang's Corollary 1.2 rules out rationality at zero lower density. The public Lean endpoint at the cited commit has the same type after introducing the explicit real coercion and base annotation in the frozen text.",
+      "hypotheses": "The implication uses the strictly increasing integer sequence, the real ratio limit, and the identification of s as the actual weighted sum.",
+      "nonvacuity": "Admissible sequences exist, and absolute convergence provides a unique sum for every one of them.",
+      "quantifiers": "Every real s satisfying HasSum for an admissible sequence is required to differ from the real image of every rational number.",
+      "scope_and_credit": "Wang supplies the full affirmative answer and the corresponding Lean declaration. Erdős handles gaps tending to infinity. Borwein and Loring give a criterion in terms of the limit superior of the adjacent gap divided by the logarithm of the next exponent.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "06d1e5a35c072fbfde0f0ad81ab8f835db47f435b635d4bc767f3dfb800004c5",
+  "repository": "lean4human/L4H-20261212-201440-2D8F-SparseWeightedBinarySeriesAreIrrational",
+  "reviewer_operation": "site-review-zEthjwkIKxPuoPj3l1IQdydQpOGnyGE0OMLix-fCYqI",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "Erdős defines alpha sub n as n divided by two to the power n in item 4.33.8* on printed page 204 of Problems (1974). Question 8.2 asks whether the sum of alpha at the selected indices starting at one is irrational if the selected index divided by its position tends to infinity. The weighted question is restated on printed page 62 of Erdős and Graham (1980). Printed page 61 treats the separate question of transcendence with unit numerators. For the unweighted sum, the occupied positive exponents are the positions of the ones in its binary expansion. An infinite set of ones with zero lower density rules out eventual periodicity and already yields irrationality. Reindexing by one preserves the series and the growth condition. A strictly increasing integer sequence has a positive tail, and the omitted nonpositive terms sum to an integer, so admitting an initial nonpositive segment preserves the irrationality question. Passing to the positive tail shifts the index by a fixed amount and preserves the growth condition. Absolute convergence gives a unique real sum for every admissible sequence, making the implication with HasSum equivalent to the question about that sum. In Wang's arXiv preprint 2606.24972v4, Corollary 1.2 applies with base two and the identity polynomial. Along the increasing enumeration of the positive support, the number of support points through its j-th point equals j, so the reciprocal of the growth ratio tends to zero and the support has zero lower density. The corollary gives an irrational tail sum, which remains irrational after adding the finite integer prefix. The fixed declaration Erdos260.erdos_260 at commit 1f2baf4547f2c2805cdd160611b0b983f43941aa, Erdos260/DeepMind.lean lines 92–97, states the full result with the same hypotheses. The saved revision labels the 1974 source as an open question and credits Wang's paper and Lean declaration as the written proof and prior solution respectively.",
+  "source_digest": "f3935822e81c14e433f081400c8516e81b2599c7491ea3276b0ce2a8be5532e7",
+  "target_id": "proposition"
+}

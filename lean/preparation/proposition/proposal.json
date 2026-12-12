@@ -1,0 +1,93 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $a_1<a_2<\\cdots$ be an infinite sequence of integers",
+      "id": "increasing-integer-sequence",
+      "lean_fragment": "∀ (a : ℕ → ℤ) (s : ℝ),\n  StrictMono a",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$a_n/n\\to+\\infty$",
+      "id": "ratio-limit",
+      "lean_fragment": "Filter.Tendsto (fun n : ℕ => (a n : ℝ) / (n : ℝ)) Filter.atTop Filter.atTop",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$\\sum_{n=1}^{\\infty}\\frac{a_n}{2^{a_n}}.$$",
+      "id": "weighted-series",
+      "lean_fragment": "HasSum (fun n : ℕ => (a n : ℝ) / (2 : ℝ) ^ a n) s",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Must the following sum be irrational?",
+      "id": "irrationality",
+      "lean_fragment": "Irrational s",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-32d0e0360dc8c158e2edf3a50bb95f999cc61f6e",
+  "reading": {
+    "en": {
+      "contribution": "The registered proposition formalizes the weighted question for every strictly increasing integer sequence whose terms divided by their indices tend to positive infinity. Its conclusion concerns the actual real sum of the series.",
+      "credit": "Paul Erdős posed the question in 1974 and published a proof for gaps tending to infinity in 1981. Peter B. Borwein and Terry A. Loring established a further sufficient gap condition in 1990. Han Wang gave a full affirmative answer in the fourth version of his preprint and provided a Lean formalization.",
+      "motivation": "The exponents determine which powers of two occur in the series. Weighting each term by its exponent introduces binary carries that can change which digits are occupied.",
+      "statement": "Let $a_1<a_2<\\cdots$ be an infinite sequence of integers such that $a_n/n\\to+\\infty$. Must the following sum be irrational?\n\n$$\\sum_{n=1}^{\\infty}\\frac{a_n}{2^{a_n}}.$$",
+      "title": "Irrationality of sparse weighted binary series in Erdős Problem 260"
+    },
+    "zh": {
+      "contribution": "本站命题形式化了带权原题。它覆盖所有项值与下标之比趋于正无穷的严格递增整数序列，并断言相应级数的实数和必为无理数。",
+      "credit": "Paul Erdős 于一九七四年提出这个问题，并于一九八一年发表了相邻间隔趋于无穷时的证明。Peter B. Borwein 和 Terry A. Loring 于一九九〇年证明了另一项充分的间隔条件。Han Wang 在预印本第四版中给出完整的肯定解答，并提供了 Lean 形式化。",
+      "motivation": "指数决定级数选取哪些二的幂。用指数作为每项的权重会产生二进制进位，进位可以改变哪些数位为一。",
+      "statement": "设 $a_1<a_2<\\cdots$ 是严格递增的无穷整数序列，且 $a_n/n\\to+\\infty$。下列级数的和是否必为无理数？\n\n$$\\sum_{n=1}^{\\infty}\\frac{a_n}{2^{a_n}}.$$",
+      "title": "Erdős 第 260 题：稀疏加权二进制级数的无理性"
+    }
+  },
+  "repository": "lean4human/L4H-20261212-201440-2D8F-SparseWeightedBinarySeriesAreIrrational",
+  "review_scope": {
+    "boundary_cases": "The Lean ratio at index zero is immaterial to the limit. The term at index zero represents the first term of the source series. Strict increase gives only finitely many nonpositive values, whose contributions are integers.",
+    "correspondence": {
+      "conclusion": "Every real sum of the specified absolutely convergent series is irrational.",
+      "correspondence": "Lean index zero corresponds to source index one. Reindexing preserves all the terms. At positive Lean indices the ratio of the one-based index to the zero-based index tends to one, so the two growth conditions are equivalent. The unique sum exists for every sequence in scope.",
+      "definitions": "Each term is the integer at that index divided by two raised to that same integer. The sum and the ratio use real arithmetic.",
+      "hypotheses": "The infinite integer sequence is strictly increasing and its term divided by its index eventually exceeds every real bound.",
+      "reviewer": "site-review-zEthjwkIKxPuoPj3l1IQdydQpOGnyGE0OMLix-fCYqI",
+      "scope": "The target covers the weighted irrationality question. The monograph's printed page 61 separately discusses transcendence of the binary series with unit numerators. The formalization retains the original ratio limit even though Wang's result applies to support of zero lower density.",
+      "source_statement": "Paul Erdős, Problems, Mathematica Balkanica 4 (1974), printed page 204, item 4.33.8*, question 8.2, asks for irrationality of the weighted binary series under a ratio tending to positive infinity. Erdős and Graham restate it on printed page 62 of their 1980 monograph."
+    },
+    "dependencies": "The frozen target imports Mathlib for strict monotonicity, filter limits, integer powers on the reals, sums, and irrationality. Wang's written result is cited for the mathematical answer, and the independently pinned public Lean declaration has the same statement.",
+    "domains": "The sequence is indexed by the natural numbers and takes integer values. The ratio, powers of two, terms, and sum are evaluated over the reals. The exponent is an integer.",
+    "nonvacuity": "The square sequence satisfies strict increase and the ratio condition. In general the positive terms form a subseries of the convergent series summing the positive integers divided by the corresponding powers of two. Any remaining terms form a finite sum.",
+    "preparer": "site-publication-32d0e0360dc8c158e2edf3a50bb95f999cc61f6e",
+    "reviewer": "site-review-zEthjwkIKxPuoPj3l1IQdydQpOGnyGE0OMLix-fCYqI",
+    "source_sha256": "f3935822e81c14e433f081400c8516e81b2599c7491ea3276b0ce2a8be5532e7",
+    "target_digest": "4aeca93775addcbec7a2b14b90b5fefbe862d2a8c3fbd68b10839df83f449e57"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Paul Erdős"
+    ],
+    "locator": "Mathematica Balkanica 4 (1974), Problems, printed page 204, item 4.33.8*, question 8.2. The conference session is recorded on printed page 203.",
+    "path": "README.md",
+    "prior_credit": "Paul Erdős posed the original question in 1974 and proved the case of gaps tending to infinity in 1981. Peter B. Borwein and Terry A. Loring proved an additional gap criterion in 1990. Han Wang gives a full affirmative answer in the fourth arXiv version and supplies the Lean formalization of the original question.",
+    "revision": "32d0e0360dc8c158e2edf3a50bb95f999cc61f6e",
+    "sha256": "f3935822e81c14e433f081400c8516e81b2599c7491ea3276b0ce2a8be5532e7"
+  },
+  "source_digest": "f3935822e81c14e433f081400c8516e81b2599c7491ea3276b0ce2a8be5532e7",
+  "sources": {
+    "README.md": {
+      "sha256": "f3935822e81c14e433f081400c8516e81b2599c7491ea3276b0ce2a8be5532e7"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop := (\n∀ (a : ℕ → ℤ) (s : ℝ),\n  StrictMono a →\n  Filter.Tendsto (fun n : ℕ => (a n : ℝ) / (n : ℝ)) Filter.atTop Filter.atTop →\n  HasSum (fun n : ℕ => (a n : ℝ) / (2 : ℝ) ^ a n) s →\n  Irrational s\n)\n",
+    "state": "preparing",
+    "target_digest": "4aeca93775addcbec7a2b14b90b5fefbe862d2a8c3fbd68b10839df83f449e57"
+  },
+  "target_id": "proposition"
+}
