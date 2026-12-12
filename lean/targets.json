@@ -31,8 +31,8 @@
         "locator": "Mathematica Balkanica 4 (1974), Problems, printed page 204, item 4.33.8*, question 8.2. The conference session is recorded on printed page 203.",
         "path": "README.md",
         "prior_credit": "Paul Erdős posed the original question in 1974 and proved the case of gaps tending to infinity in 1981. Peter B. Borwein and Terry A. Loring proved an additional gap criterion in 1990. Han Wang gives a full affirmative answer in the fourth arXiv version and supplies the Lean formalization of the original question.",
-        "revision": "ac3cb1b05ba427d99bc364b279e18b12ff5bd682",
-        "sha256": "8a0e0203396bf7bb7e0d8fa034cf2c3af2529698e857f0fe2b487c524bb1da34"
+        "revision": "32d0e0360dc8c158e2edf3a50bb95f999cc61f6e",
+        "sha256": "f3935822e81c14e433f081400c8516e81b2599c7491ea3276b0ce2a8be5532e7"
       },
       "state": "preparing",
       "target_digest": "4aeca93775addcbec7a2b14b90b5fefbe862d2a8c3fbd68b10839df83f449e57"
